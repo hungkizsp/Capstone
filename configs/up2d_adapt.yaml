@@ -1,0 +1,15 @@
+experiment_name: up2d_adapt_drishti_gs
+protocol: A  # A or B
+target_dataset: Drishti-GS
+seed: 112316
+input_size: 512
+optimizer: Adam
+lr: 0.0005
+epochs: 20
+batch_size: 4  # GROUP DECISION (adjust to GPU VRAM)
+gamma: 0.75
+ug_ema_alpha: 0.95
+rpf_eta1: 0.05
+mc_dropout_k: 10
+quantile_beta: 0.1
+gaussian_scale_s: 0.25

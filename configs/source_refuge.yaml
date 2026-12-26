@@ -1,0 +1,10 @@
+experiment_name: source_refuge_deeplabv3_mobilenetv2
+protocol: B  # A (320/80) or B (400/400/400)
+seed: 112316
+architecture: deeplabv3plus_mobilenetv2
+input_size: 512
+num_classes: 2  # Channel 0: OC, Channel 1: OD
+optimizer: Adam
+lr: 0.001
+epochs: 200
+batch_size: 8  # GROUP DECISION (adjust to GPU VRAM)

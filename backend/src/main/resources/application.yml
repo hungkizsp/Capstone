@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: up2d-ra-backend
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:up2d_ra}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:change_me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+up2dra:
+  ai-worker-url: ${AI_WORKER_URL:http://localhost:8000}

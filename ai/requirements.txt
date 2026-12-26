@@ -1,0 +1,15 @@
+torch>=2.5.0
+torchvision>=0.20.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.2
+numpy>=1.26.0
+pillow>=10.0.0
+opencv-python>=4.10.0
+albumentations>=1.4.0
+monai>=1.4.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+pytest>=8.3.0
