@@ -16,10 +16,9 @@ export default function HomePage() {
       <div className={styles.hero}>
         <div className={styles.heroInner}>
           <div>
-            <h1>Cùng một cấu trúc mắt, mỗi máy chụp thấy một khác</h1>
+            <h1>Một vùng mắt, nhiều máy chụp</h1>
             <p className={styles.lead}>
-              UP2D-RA tái lập và đánh giá phương pháp UP2D, giúp mô hình tìm đĩa thị và lõm đĩa thị trên ảnh từ
-              nguồn chụp mới mà không cần thêm nhãn.
+              UP2D giúp mô hình thích nghi với ảnh từ nguồn chụp mới mà không cần thêm nhãn.
             </p>
             <div className={styles.links}>
               <a className={styles.main} href="#new-experiment">Tạo thí nghiệm</a>

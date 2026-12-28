@@ -36,9 +36,9 @@ export default function PseudoLabelLab() {
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
-        <h2>Không có bác sĩ khoanh vùng, mô hình tin vào đâu?</h2>
+        <h2>UP2D lọc nhãn giả như thế nào</h2>
         <p className={styles.intro}>
-          Khi thích nghi, mô hình tự tạo nhãn giả để học tiếp. UP2D lọc bớt nhãn giả sai bằng hai cách kiểm tra. Bạn thử xem.
+          Khi thích nghi, mô hình tự tạo nhãn giả để học tiếp vì không có nhãn bác sĩ. UP2D dùng hai cách kiểm tra dưới đây để loại bớt nhãn giả sai.
         </p>
         <div className={styles.columns}>
           <div>
