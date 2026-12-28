@@ -1,0 +1,133 @@
+.viewer {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.scope {
+  position: relative;
+  width: min(100%, 500px);
+  padding: 34px;
+}
+
+.scope::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--glow);
+  filter: blur(60px);
+  opacity: .55;
+  transition: background-color .8s ease;
+}
+
+.dial {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--hero-muted);
+  animation: turn 180s linear infinite;
+}
+
+.eye {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: reveal .5s ease-out;
+}
+
+.od {
+  stroke: var(--od);
+}
+
+.oc {
+  stroke: var(--oc);
+}
+
+.outline {
+  fill: none;
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  animation: trace 1.4s ease-in-out .3s backwards;
+}
+
+.outline.oc {
+  animation-delay: 1.3s;
+}
+
+.caliper {
+  fill: none;
+  stroke-width: 3;
+  animation: reveal .5s ease-out 2.5s backwards;
+}
+
+.reading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 36px;
+  margin: 0;
+}
+
+.reading dt {
+  color: var(--hero-muted);
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.picker button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 99px;
+  background: transparent;
+  border-color: var(--hero-line);
+}
+
+.picker button:hover {
+  border-color: var(--hero-ink);
+}
+
+.picker button[aria-pressed='true'] {
+  background: var(--hero-ink);
+  border-color: var(--hero-ink);
+  color: var(--hero);
+}
+
+.picker svg {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial, .eye, .outline, .caliper {
+    animation: none;
+  }
+}

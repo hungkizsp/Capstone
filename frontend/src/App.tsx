@@ -1,41 +1,104 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Layout, { navItems } from './components/Layout'
+import { api } from './api'
+import ComparePage from './pages/ComparePage'
+import DatasetsPage from './pages/DatasetsPage'
+import HomePage from './pages/HomePage'
+import MonitorPage from './pages/MonitorPage'
+import NewExperimentPage from './pages/NewExperimentPage'
+import ResultsPage from './pages/ResultsPage'
+import type { Dataset, Experiment, Model, NewExperiment, Page } from './types'
+import ui from './styles/ui.module.css'
 
-type Page = 'datasets' | 'new-experiment' | 'monitor' | 'results' | 'compare'
+// Trang nằm trên URL (#monitor) để tải lại hoặc bấm Back vẫn đúng trang
+function pageFromHash(): Page {
+  return navItems.find((item) => item.id === window.location.hash.slice(1))?.id ?? 'home'
+}
 
 export default function App() {
-  const [page, setPage] = useState<Page>('datasets')
+  const [page, setPage] = useState<Page>(pageFromHash)
+  const [datasets, setDatasets] = useState<Dataset[]>([])
+  const [models, setModels] = useState<Model[]>([])
+  const [experiments, setExperiments] = useState<Experiment[]>([])
+  const [selectedId, setSelectedId] = useState<number>()
+  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const [error, setError] = useState('')
 
-  const navItems: { id: Page; label: string }[] = [
-    { id: 'datasets', label: 'Bộ dữ liệu' },
-    { id: 'new-experiment', label: 'Tạo thí nghiệm' },
-    { id: 'monitor', label: 'Theo dõi chạy' },
-    { id: 'results', label: 'Kết quả & Ảnh' },
-    { id: 'compare', label: 'So sánh' },
-  ]
+  useEffect(() => {
+    const onHashChange = () => {
+      setPage(pageFromHash())
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  function load() {
+    setStatus('loading')
+    Promise.all([api.listDatasets(), api.listModels(), api.listExperiments()])
+      .then(([d, m, e]) => {
+        setDatasets(d)
+        setModels(m)
+        setExperiments(e)
+        setStatus('ready')
+      })
+      .catch(() => setStatus('failed'))
+  }
+  useEffect(load, [])
+
+  async function addDataset(input: Dataset) {
+    const saved = await api.createDataset(input)
+    setDatasets((list) => [...list, saved])
+  }
+
+  async function addModel(input: Model) {
+    const saved = await api.createModel(input)
+    setModels((list) => [...list, saved])
+  }
+
+  async function createExperiment(input: NewExperiment) {
+    setError('')
+    try {
+      const saved = await api.createExperiment(input)
+      setExperiments((list) => [saved, ...list])
+      setSelectedId(saved.id)
+      window.location.hash = 'monitor'
+    } catch {
+      setError('Chưa tạo được thí nghiệm. Hãy kiểm tra kết nối rồi thử lại.')
+    }
+  }
+
+  async function cancelExperiment(id: number) {
+    setError('')
+    try {
+      const saved = await api.cancelExperiment(id)
+      setExperiments((list) => list.map((e) => (e.id === id ? saved : e)))
+    } catch {
+      setError('Chưa hủy được thí nghiệm. Hãy kiểm tra kết nối rồi thử lại.')
+    }
+  }
+
+  // Trang Home chỉ giới thiệu đề tài nên không cần chờ dữ liệu
+  if (page === 'home') return <Layout page={page}><HomePage /></Layout>
 
   return (
-    <div style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 1100, margin: '0 auto', padding: 24 }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd', paddingBottom: 12 }}>
-        <h2 style={{ margin: 0 }}>UP2D-RA Research Platform</h2>
-        <nav style={{ display: 'flex', gap: 8 }}>
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setPage(item.id)}
-              style={{
-                padding: '8px 12px',
-                cursor: 'pointer',
-                fontWeight: page === item.id ? 700 : 400,
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </header>
-      <main style={{ marginTop: 24 }}>
-        <p>Trang hiện tại: <strong>{navItems.find((i) => i.id === page)?.label}</strong> (Starter placeholder — Đợt 1).</p>
-      </main>
-    </div>
+    <Layout page={page}>
+      {status === 'loading' && <p>Đang tải dữ liệu…</p>}
+      {status === 'failed' && (
+        <p className={ui.error} role="alert">Không tải được dữ liệu. <button onClick={load}>Thử lại</button></p>
+      )}
+      {error && <p className={ui.error} role="alert">{error}</p>}
+      {status === 'ready' && (
+        <>
+          {page === 'datasets' && <DatasetsPage datasets={datasets} models={models} onAddDataset={addDataset} onAddModel={addModel} />}
+          {page === 'new-experiment' && <NewExperimentPage datasets={datasets} models={models} onCreate={createExperiment} />}
+          {page === 'monitor' && (
+            <MonitorPage experiments={experiments} selectedId={selectedId} onSelect={setSelectedId} onCancel={cancelExperiment} />
+          )}
+          {page === 'results' && <ResultsPage experiments={experiments} datasets={datasets} />}
+          {page === 'compare' && <ComparePage experiments={experiments} />}
+        </>
+      )}
+    </Layout>
   )
 }

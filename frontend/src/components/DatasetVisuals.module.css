@@ -1,0 +1,14 @@
+.thumb {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.strip {
+  display: block;
+  width: 120px;
+  height: 14px;
+  border-radius: 3px;
+}

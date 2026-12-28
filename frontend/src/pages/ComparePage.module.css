@@ -1,0 +1,63 @@
+.table {
+  margin-top: 12px;
+}
+
+.table td {
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.key.up2d {
+  margin-left: 12px;
+}
+
+.baseline {
+  background: var(--baseline);
+}
+
+.up2d {
+  background: var(--accent);
+}
+
+.chart {
+  display: grid;
+  gap: 16px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  flex: 1;
+  background: var(--neutral-bg);
+  border-radius: 3px;
+}
+
+.bar {
+  height: 16px;
+  margin: 1px 0;
+  border-radius: 0 3px 3px 0;
+}

@@ -1,0 +1,97 @@
+/* Các khối giao diện được nhiều trang dùng chung */
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.columns > section {
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.toolbar label {
+  display: grid;
+  gap: 4px;
+  min-width: min(100%, 280px);
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.tableWrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.datasetName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.note {
+  background: var(--info-bg);
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.error {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  padding: 10px 14px;
+  border-radius: 6px;
+}
