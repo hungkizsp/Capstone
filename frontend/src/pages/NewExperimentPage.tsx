@@ -53,7 +53,7 @@ export default function NewExperimentPage({ datasets, models, onCreate }: Props)
     <form onSubmit={handleSubmit} onReset={() => {
       setMethod('UP2D_FULL')
       setProtocol('A')
-      setDatasetName(targets[0]?.name ?? '')
+      setDatasetName(allTargets.find((d) => splitCounts(d, 'A'))?.name ?? '')
     }}>
       <div className={ui.columns}>
         <fieldset>

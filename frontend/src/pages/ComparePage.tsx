@@ -20,8 +20,13 @@ export default function ComparePage({ experiments }: { experiments: Experiment[]
   const a = baseline?.metrics
   const b = up2d?.metrics
 
+  function csvCell(value: string | number | null | undefined) {
+    const text = String(value ?? 'N/A')
+    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+  }
+
   function exportCsv() {
-    const rows = metricRows.map(({ key, label }) => `${label},${a?.[key] ?? 'N/A'},${b?.[key] ?? 'N/A'}`)
+    const rows = metricRows.map(({ key, label }) => `${csvCell(label)},${csvCell(a?.[key])},${csvCell(b?.[key])}`)
     downloadFile('so-sanh.csv', ['metric,baseline,up2d', ...rows].join('\n'), 'text/csv')
   }
 

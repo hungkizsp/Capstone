@@ -47,7 +47,10 @@ export default function ResultsPage({ experiments, datasets }: { experiments: Ex
               <dt><MetricLabel metric={key} label={label} /></dt>
               <dd className={value == null ? styles.empty : styles.value}>{formatMetric(value)}</dd>
               {value != null && ciHalfWidth !== undefined && (
-                <dd className={styles.interval}>CI 95%: {Math.max(0, value - ciHalfWidth).toFixed(2)} – {Math.min(1, value + ciHalfWidth).toFixed(2)}</dd>
+                <dd className={styles.interval}>
+                  CI 95%: {Math.max(0, value - ciHalfWidth).toFixed(2)} –{' '}
+                  {(key === 'vcdrMae' ? value + ciHalfWidth : Math.min(1, value + ciHalfWidth)).toFixed(2)}
+                </dd>
               )}
             </div>
           )
