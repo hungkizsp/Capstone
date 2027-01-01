@@ -1,0 +1,11 @@
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  padding: 24px;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.dialog::backdrop {
+  background: rgb(23 35 46 / .5);
+}

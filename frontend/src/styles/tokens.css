@@ -1,0 +1,33 @@
+/* Màu dùng chung cho toàn bộ giao diện */
+:root {
+  --ink: #17232e;
+  --muted: #55636f;
+  --line: #d3dae0;
+  --control-line: #9aa7b2;
+  --surface: #ffffff;
+  --page: #f3f6f8;
+  --accent: #0b6170;
+  --on-accent: #ffffff;
+  --baseline: #8a97a3;
+  --focus: #4aa3b3;
+  --neutral-bg: #e9edf0;
+  --disabled-ink: #6b7782;
+  --info-bg: #e3eff1;
+  --danger-bg: #fde8e6;
+  --danger-ink: #8c1d13;
+
+  /* Nền tối của trang Home, lấy theo tông ảnh đáy mắt */
+  --hero: #1b0d0a;
+  --hero-ink: #fbeee6;
+  --hero-muted: #d3b9ad;
+  --hero-line: #5e3a30;
+  --hero-accent: #f2a65a;
+  --hero-track: #38211b;
+
+  /* Màu quy ước cho đường biên OD và OC */
+  --od: #35e07a;
+  --oc: #ff5a4f;
+  /* Bản đậm hơn cho nền sáng */
+  --od-strong: #14984a;
+  --oc-strong: #d63a2f;
+}

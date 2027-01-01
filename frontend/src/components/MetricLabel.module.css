@@ -1,0 +1,17 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.od, .oc {
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--od-strong);
+  border-radius: 50%;
+}
+
+.oc {
+  border-color: var(--oc-strong);
+}

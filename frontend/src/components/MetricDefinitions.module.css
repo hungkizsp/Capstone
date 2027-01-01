@@ -1,0 +1,55 @@
+.list {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.list > div {
+  display: grid;
+  grid-template-columns: 110px 260px minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.list dt {
+  font-size: 1rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.formula {
+  font-family: 'STIX Two Text', 'Times New Roman', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.fraction {
+  display: inline-grid;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.fraction span:first-child {
+  padding: 0 8px 2px;
+  border-bottom: 1px solid currentColor;
+}
+
+.fraction span:last-child {
+  padding: 2px 8px 0;
+}
+
+.text {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@media (max-width: 800px) {
+  .list > div {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+
+  .text {
+    grid-column: 1 / -1;
+  }
+}

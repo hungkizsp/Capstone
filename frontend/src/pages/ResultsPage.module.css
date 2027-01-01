@@ -1,0 +1,58 @@
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1px;
+  margin: 0 0 32px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.metrics > div {
+  padding: 14px 18px;
+  background: var(--surface);
+}
+
+.value {
+  font-size: 1.6rem;
+}
+
+.empty {
+  line-height: 2.4rem;
+  font-weight: 400;
+}
+
+.interval {
+  font-size: .85rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+/* Ô chờ kết quả: vòng OD, OC mờ để gợi ý chỗ này sẽ là ảnh mắt */
+.missing {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: end center;
+  padding: 12px;
+  margin-bottom: 6px;
+  font-size: .9rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 11%, var(--line) 11.5% 12.3%, transparent 12.8% 21%, var(--line) 21.5% 22.3%, transparent 22.8%),
+    var(--surface);
+}
