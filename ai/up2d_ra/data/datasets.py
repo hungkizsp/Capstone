@@ -118,6 +118,9 @@ class TargetAdaptDataset(Dataset):
         image_paths: Sequence[str | Path],
         image_ids: Sequence[str],
     ):
+        if not image_paths:
+            raise ValueError("TargetAdaptDataset cannot be empty")
+
         if len(image_paths) != len(image_ids):
             raise ValueError(
                 "image_paths and image_ids must have equal lengths"

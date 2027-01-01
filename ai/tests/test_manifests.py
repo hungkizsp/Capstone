@@ -51,9 +51,22 @@ def test_protocol_b_target_masks_hidden():
         for sample in groups["target_test"]
     )
 
+    assert all(
+        sample.mask_path is None
+        for sample in groups["optional_od_adapt"]
+    )
+
 
 def test_invalid_protocol_rejected():
     import pytest
 
     with pytest.raises(ValueError):
         load_manifests("C", check_files=False)
+
+
+def test_missing_data_root_rejected(monkeypatch):
+    import pytest
+
+    monkeypatch.delenv("DATA_ROOT", raising=False)
+    with pytest.raises(ValueError, match="DATA_ROOT"):
+        load_manifests("A", data_root="", check_files=True)

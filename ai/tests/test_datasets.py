@@ -106,3 +106,8 @@ def test_target_adapt_requires_matching_lengths():
             image_paths=["image1.png", "image2.png"],
             image_ids=["id1"],
         )
+
+
+def test_target_adapt_rejects_empty():
+    with pytest.raises(ValueError):
+        TargetAdaptDataset(image_paths=[], image_ids=[])

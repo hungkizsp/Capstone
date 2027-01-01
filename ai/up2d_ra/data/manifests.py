@@ -109,14 +109,14 @@ def load_manifests(
     if protocol not in PROTOCOL_ROLES:
         raise ValueError("Protocol must be A or B")
 
-    root = Path(
-        data_root or os.getenv("DATA_ROOT", "")
-    ).expanduser()
+    raw_root = (data_root if data_root is not None else os.getenv("DATA_ROOT", "")).strip()
 
-    if not str(root):
-        raise ValueError("DATA_ROOT is not configured in .env")
-
-    root = root.resolve()
+    if not raw_root:
+        if check_files:
+            raise ValueError("DATA_ROOT is not configured in .env")
+        root = PROJECT_ROOT
+    else:
+        root = Path(raw_root).expanduser().resolve()
 
     manifest_dir = PROJECT_ROOT / "manifests"
 
@@ -184,14 +184,17 @@ def load_manifests(
                 f"Image not found: {image_path}"
             )
 
-        # Target adaptation and target test masks
-        # are deliberately not exposed.
+        # Target adaptation (including optional OD-only adapt) and target test
+        # masks are deliberately not exposed.
         is_target = (
             role in PROTOCOL_ROLES[protocol].get(
                 "target_adapt", []
             )
             or role in PROTOCOL_ROLES[protocol].get(
                 "target_test", []
+            )
+            or role in PROTOCOL_ROLES[protocol].get(
+                "optional_od_adapt", []
             )
         )
 
